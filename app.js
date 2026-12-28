@@ -55,7 +55,7 @@ function chips(){
   const counts = {};
   jobs.forEach(j => (j.subjects||[]).forEach(s => counts[s] = (counts[s]||0)+1));
   $("subjectChips").innerHTML =
-    `<button class="chip ${!activeSubject?"active":""}" data-s="">Badha subject (${jobs.length})</button>` +
+    `<button class="chip ${!activeSubject?"active":""}" data-s="">All subjects (${jobs.length})</button>` +
     SUBJECTS.map(s => `<button class="chip ${activeSubject===s?"active":""}" data-s="${esc(s)}">${esc(s)} (${counts[s]||0})</button>`).join("");
   document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { activeSubject = b.dataset.s; chips(); render(); }));
 }
