@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensic Job — Forensic Vacancies Across India</title>
+<meta name="description" content="Forensic Job: DNA, Biology, Chemistry, Biotechnology, Crime Scene and Cyber Expert vacancies across India — government and private, permanent and contractual, with apply links.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<header class="hero">
+  <p class="case-no">CASE FILE · INDIA · FORENSIC VACANCIES</p>
+  <h1>Forensic <span>Job</span></h1>
+  <p class="tagline">DNA · Biology · Chemistry · Biotechnology · Crime Scene · Cyber Expert — badhi forensic vacancy, ek j jagyae, apply link sathe.</p>
+  <div class="stats" id="stats"></div>
+  <p class="updated" id="updated"></p>
+</header>
+<section class="controls" aria-label="Filters">
+  <input id="search" type="search" placeholder="Search job, organisation, city…" aria-label="Search">
+  <div class="chips" id="subjectChips" role="group" aria-label="Subject"></div>
+  <div class="selects">
+    <label>Type
+      <select id="typeFilter">
+        <option value="">Permanent + Contractual</option>
+        <option>Permanent</option><option>Contractual</option><option>Not stated</option>
+      </select>
+    </label>
+    <label>Sector
+      <select id="sectorFilter">
+        <option value="">Government + Private</option>
+        <option>Government</option><option>Private</option>
+      </select>
+    </label>
+    <label>Status
+      <select id="statusFilter">
+        <option value="">Open + Verify first</option>
+        <option value="open">Verified open</option>
+        <option value="unverified">Verify first</option>
+      </select>
+    </label>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+<main id="jobs" class="grid" aria-live="polite"></main>
+<p id="empty" class="empty" hidden>Koi vacancy mali nahi — filter badli ne try karo.</p>
+<p id="error" class="empty" hidden>Vacancy load thai nathi. Page refresh karo.</p>
+<footer>
+  <div class="evidence-tag">
+    <span class="hole" aria-hidden="true"></span>
+    <span class="fingerprint" aria-hidden="true">◎</span>
+    <span class="credit"><small>BUILT BY</small><strong>Smit <em>Patel</em></strong></span>
+    <span class="barcode" aria-hidden="true"></span>
+  </div>
+  <p class="fine">Apply karta pela official advertisement ma last date ane eligibility confirm kari lejo. “Verify first” vali post official page par confirm karya pachhi j apply karjo.</p>
+</footer>
+<div class="tape" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
