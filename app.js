@@ -16,8 +16,8 @@ function fmtDate(deadline){
 function card(j){
   const dl = daysLeft(j.deadline);
   const dlText = j.deadline
-    ? `Last date: ${fmtDate(j.deadline)}${dl !== null ? ` · ${dl < 0 ? "closed" : dl === 0 ? "aaje j last date!" : dl + " divas baaki"}` : ""}`
-    : "Last date not stated — official page par check karo";
+    ? `Last date: ${fmtDate(j.deadline)}${dl !== null ? ` · ${dl < 0 ? "closed" : dl === 0 ? "last date is today!" : dl + " days left"}` : ""}`
+    : "Last date not stated — check the official page";
   const detail = (label, val) => val ? `<p class="detail"><b>${label}:</b> ${esc(val)}</p>` : "";
   return `<article class="card">
     <h2>${esc(j.title)}</h2>
@@ -49,7 +49,7 @@ function render(){
   );
   $("jobs").innerHTML = list.map(card).join("");
   $("empty").hidden = list.length > 0;
-  $("count").textContent = `${list.length} vacancy dekhay chhe (total ${jobs.length})`;
+  $("count").textContent = `Showing ${list.length} vacancies (total ${jobs.length})`;
 }
 function chips(){
   const counts = {};
@@ -62,9 +62,9 @@ function chips(){
 function stats(updatedAt){
   const soon = jobs.filter(j => { const d = daysLeft(j.deadline); return d !== null && d >= 0 && d <= 7; }).length;
   $("stats").innerHTML = [
-    [jobs.length, "Total vacancy"],
+    [jobs.length, "Total vacancies"],
     [jobs.filter(j=>j.status==="open").length, "Verified open"],
-    [soon, "7 divas ma bandh"],
+    [soon, "Closing in 7 days"],
     [jobs.filter(j=>j.sector==="Government").length, "Government"],
     [jobs.filter(j=>j.sector==="Private").length, "Private"],
   ].map(([n,l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
@@ -85,4 +85,4 @@ async function load(){
 }
 ["search","typeFilter","sectorFilter","statusFilter"].forEach(id => $(id).addEventListener("input", render));
 load();
-setInterval(load, 10 * 60 * 1000); // khullu page pan 10 minute ma navu data lai le
+setInterval(load, 10 * 60 * 1000); // refresh data every 10 minutes on an open page

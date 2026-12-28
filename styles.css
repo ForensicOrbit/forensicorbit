@@ -52,3 +52,25 @@ footer{text-align:center;padding:10px 16px 34px}
 .barcode{width:64px;height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
 .fine{color:var(--muted);font-size:13px;max-width:620px;margin:16px auto 0}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.card h2{margin-right:56px}}
+
+/* ForensicOrbit red/golden/black forensic theme */
+:root{--bg:#070708;--panel:#141114;--panel2:#1d1518;--ink:#f5efe6;--muted:#c9b8a6;--amber:#f0b429;--teal:#e8c766;--red:#e5383b;--line:#4a2c2c}
+body{background:
+ radial-gradient(900px 520px at 50% -120px,rgba(229,56,59,.28),transparent 60%),
+ radial-gradient(700px 420px at 90% 10%,rgba(240,180,41,.14),transparent 60%),
+ repeating-linear-gradient(0deg,transparent 0 39px,rgba(240,180,41,.045) 39px 40px),
+ repeating-linear-gradient(90deg,transparent 0 39px,rgba(240,180,41,.045) 39px 40px),
+ var(--bg)}
+.hero{position:relative}
+.hero::before{content:"◉";position:absolute;inset:auto 0 -30px 0;font-size:340px;line-height:1;color:rgba(229,56,59,.07);pointer-events:none}
+.case-no{color:var(--amber)}
+h1 span{color:var(--red)}
+.card{border-color:#5a3434;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.card::before{background:var(--red);color:#fff}
+.org{color:var(--amber)}
+.label.open{background:#14532d;color:#dcfce7;border-color:#22c55e}
+.label.unverified{background:var(--amber);color:#111}
+.label.subject{color:#f3d27a}
+.apply{background:linear-gradient(90deg,var(--red),#b91c1c);color:#fff}
+.chip.active{background:var(--amber);color:#111}
+.stat b{color:var(--amber)}
