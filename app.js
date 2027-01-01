@@ -30,6 +30,7 @@ function card(j){
       ${(j.subjects||[]).map(s=>`<span class="label subject">${esc(s)}</span>`).join("")}
     </div>
     <p class="deadline ${dl !== null && dl <= 7 && dl >= 0 ? "soon" : ""}">⏰ ${esc(dlText)}</p>
+    ${j.postedOn ? `<p class="detail"><b>Posted:</b> ${esc(fmtDate(j.postedOn))}</p>` : ""}
     ${detail("Qualification", j.qualification)}
     ${detail("Experience", j.experience)}
     ${detail("Salary", j.salary)}
@@ -76,7 +77,9 @@ async function load(){
     if(!res.ok) throw new Error(res.status);
     const data = await res.json();
     jobs = (data.jobs || []).filter(j => { const d = daysLeft(j.deadline); return d === null || d >= 0; });
-    jobs.sort((a,b) => (a.deadline||"9999").localeCompare(b.deadline||"9999"));
+    // Latest first: newest vacancy on top (by posted date, then when it was added/checked)
+    const recency = j => (j.postedOn || (j.lastCheckedAt || "").slice(0,10) || "0000-00-00");
+    jobs.sort((a,b) => recency(b).localeCompare(recency(a)) || (b.lastCheckedAt||"").localeCompare(a.lastCheckedAt||""));
     stats(data.updatedAt); chips(); render();
   }catch(e){
     console.error(e);
