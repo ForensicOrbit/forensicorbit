@@ -78,7 +78,7 @@ async function load(){
     const data = await res.json();
     jobs = (data.jobs || []).filter(j => { const d = daysLeft(j.deadline); return d === null || d >= 0; });
     // Latest first: newest vacancy on top (by posted date, then when it was added/checked)
-    const recency = j => (j.postedOn || (j.lastCheckedAt || "").slice(0,10) || "0000-00-00");
+    const recency = j => (j.postedOn || "0000-00-00");
     jobs.sort((a,b) => recency(b).localeCompare(recency(a)) || (b.lastCheckedAt||"").localeCompare(a.lastCheckedAt||""));
     stats(data.updatedAt); chips(); render();
   }catch(e){
